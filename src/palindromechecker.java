@@ -1,17 +1,15 @@
 public class palindromechecker {
     public static void main(String[] args) {
 
-        // Hardcoded string literal
-        String word = "madam";
+        String word = "level";   // Input string
+        String reversed = "";    // To store reversed string
 
-        // Reverse the string
-        String reversed = "";
-
+        // Reverse string using for loop
         for (int i = word.length() - 1; i >= 0; i--) {
-            reversed += word.charAt(i);
+            reversed = reversed + word.charAt(i);
         }
 
-        // Check palindrome condition using if-else
+        // Compare original and reversed string
         if (word.equals(reversed)) {
             System.out.println(word + " is a Palindrome.");
         } else {
