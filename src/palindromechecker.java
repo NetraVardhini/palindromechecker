@@ -1,15 +1,21 @@
 public class palindromechecker {
     public static void main(String[] args) {
 
-        // Display application details
-        System.out.println("=================================");
-        System.out.println("      PALINDROME CHECKER APP     ");
-        System.out.println("=================================");
-        System.out.println("Version: 1.0.0");
-        System.out.println("Developed for Learning Purpose");
-        System.out.println("---------------------------------");
+        // Hardcoded string literal
+        String word = "madam";
 
-        // Continue to next use case (placeholder)
-        System.out.println("Application Started Successfully!");
+        // Reverse the string
+        String reversed = "";
+
+        for (int i = word.length() - 1; i >= 0; i--) {
+            reversed += word.charAt(i);
+        }
+
+        // Check palindrome condition using if-else
+        if (word.equals(reversed)) {
+            System.out.println(word + " is a Palindrome.");
+        } else {
+            System.out.println(word + " is NOT a Palindrome.");
+        }
     }
 }
