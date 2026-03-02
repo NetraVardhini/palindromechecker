@@ -1,23 +1,20 @@
 public class palindromechecker {
     public static void main(String[] args) {
 
-        String word = "level";   // Input string
+        String word = "racecar";   // Input string
 
-        Queue<Character> queue = new LinkedList<>();
-        Stack<Character> stack = new Stack<>();
+        Deque<Character> deque = new ArrayDeque<>();
 
-        // Enqueue and Push characters
+        // Insert characters into deque
         for (int i = 0; i < word.length(); i++) {
-            char ch = word.charAt(i);
-            queue.offer(ch);  // Enqueue (FIFO)
-            stack.push(ch);   // Push (LIFO)
+            deque.addLast(word.charAt(i));
         }
 
         boolean isPalindrome = true;
 
-        // Compare dequeue and pop results
-        while (!queue.isEmpty()) {
-            if (queue.poll() != stack.pop()) {
+        // Compare front and rear
+        while (deque.size() > 1) {
+            if (deque.removeFirst() != deque.removeLast()) {
                 isPalindrome = false;
                 break;
             }
