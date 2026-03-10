@@ -1,19 +1,15 @@
-import java.util.ArrayDeque;
-import java.util.Deque;
-import java.util.Stack;
+import java.util.*;
 
-public class StackStrategy implements PalindromeStrategy {
+public class palindromechecker {
+    public static boolean stackPalindrome(String str) {
 
-    public boolean checkPalindrome(String input) {
-
-        String normalized = input.replaceAll("\\s+", "").toLowerCase();
         Stack<Character> stack = new Stack<>();
 
-        for (char c : normalized.toCharArray()) {
+        for (char c : str.toCharArray()) {
             stack.push(c);
         }
 
-        for (char c : normalized.toCharArray()) {
+        for (char c : str.toCharArray()) {
             if (c != stack.pop()) {
                 return false;
             }
@@ -21,16 +17,13 @@ public class StackStrategy implements PalindromeStrategy {
 
         return true;
     }
-}
 
-public class DequeStrategy implements PalindromeStrategy {
+    // Deque Algorithm
+    public static boolean dequePalindrome(String str) {
 
-    public boolean checkPalindrome(String input) {
-
-        String normalized = input.replaceAll("\\s+", "").toLowerCase();
         Deque<Character> deque = new ArrayDeque<>();
 
-        for (char c : normalized.toCharArray()) {
+        for (char c : str.toCharArray()) {
             deque.add(c);
         }
 
@@ -42,46 +35,55 @@ public class DequeStrategy implements PalindromeStrategy {
 
         return true;
     }
-}
-public class palindromechecker {
-    private PalindromeStrategy strategy;
 
-    public PalindromeChecker(PalindromeStrategy strategy) {
-        this.strategy = strategy;
+    // Two Pointer Algorithm
+    public static boolean twoPointerPalindrome(String str) {
+
+        int start = 0;
+        int end = str.length() - 1;
+
+        while (start < end) {
+
+            if (str.charAt(start) != str.charAt(end)) {
+                return false;
+            }
+
+            start++;
+            end--;
+        }
+
+        return true;
     }
 
-    public boolean check(String input) {
-        return strategy.checkPalindrome(input);
-    }
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("Choose Strategy:");
-        System.out.println("1. Stack Strategy");
-        System.out.println("2. Deque Strategy");
-
-        int choice = scanner.nextInt();
-        scanner.nextLine();
-
         System.out.print("Enter a string: ");
         String input = scanner.nextLine();
 
-        PalindromeStrategy strategy;
+        String normalized = input.replaceAll("\\s+", "").toLowerCase();
 
-        if (choice == 1) {
-            strategy = new StackStrategy();
-        } else {
-            strategy = new DequeStrategy();
-        }
+        // Stack Performance
+        long start1 = System.nanoTime();
+        stackPalindrome(normalized);
+        long end1 = System.nanoTime();
 
-        PalindromeChecker checker = new PalindromeChecker(strategy);
+        // Deque Performance
+        long start2 = System.nanoTime();
+        dequePalindrome(normalized);
+        long end2 = System.nanoTime();
 
-        if (checker.check(input)) {
-            System.out.println("The string is a Palindrome.");
-        } else {
-            System.out.println("The string is NOT a Palindrome.");
-        }
+        // Two Pointer Performance
+        long start3 = System.nanoTime();
+        twoPointerPalindrome(normalized);
+        long end3 = System.nanoTime();
+
+        System.out.println("\nPerformance Results:");
+
+        System.out.println("Stack Algorithm Time: " + (end1 - start1) + " ns");
+        System.out.println("Deque Algorithm Time: " + (end2 - start2) + " ns");
+        System.out.println("Two Pointer Algorithm Time: " + (end3 - start3) + " ns");
 
         scanner.close();
     }
